@@ -1,7 +1,10 @@
-def login(username, password):
-    if username == "admin" and password == "admin123":
-        return "Login successful"
-    return "Invalid credentials"
+import sqlite3
 
+def find_user(username):
+    connection = sqlite3.connect(":memory:")
+    cursor = connection.cursor()
 
-print(login("admin", "admin123"))
+    query = "SELECT * FROM users WHERE username = '" + username + "'"
+    cursor.execute(query)
+
+    return cursor.fetchall()
